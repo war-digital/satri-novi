@@ -269,16 +269,26 @@
         </button>
     </div>
 
-    <div class="footer">share.html · war-digital.github.io/SATRI-NOVI</div>
+    <div class="footer">share.html · Undangan Satri & Novi</div>
 
     <div class="toast" id="toast"></div>
 
 <script>
-    // ── URL undangan (sudah disesuaikan dengan GitHub Pages) ──
-    const BASE_URL = 'https://war-digital.github.io/SATRI-NOVI/';
+    // ── URL undangan (Otomatis mendeteksi domain tempat web di-hosting) ──
+    function getBaseUrl() {
+        if (window.location.protocol.startsWith('http')) {
+            let path = window.location.pathname;
+            if (path.endsWith('share.html')) {
+                path = path.substring(0, path.length - 'share.html'.length);
+            }
+            if (!path.endsWith('/')) path += '/';
+            return window.location.origin + path;
+        }
+        return 'https://war-digital.github.io/SATRI-NOVI/';
+    }
 
     function getLink(name) {
-        return BASE_URL + '?to=' + encodeURIComponent(name.trim());
+        return getBaseUrl() + '?to=' + encodeURIComponent(name.trim());
     }
 
     function onNameInput() {
