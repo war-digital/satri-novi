@@ -1,0 +1,2444 @@
+/* ==========================================================================
+   DESIGN SYSTEM & VARIABLES
+   ========================================================================== */
+:root {
+  /* Colors */
+  --bg-primary: #FCEAEF;
+  --bg-secondary: #FFF0F3;
+  /* Soft Off-White/Pink */
+  --text-dark: #2C2C2C;
+  --text-muted: #6B6B6B;
+  --gold-primary: #D48C9E;
+  /* Soft luxury pink */
+  --gold-light: #F0D5DC;
+  --gold-dark: #9E5466;
+  --white-translucent: rgba(255, 255, 255, 0.45);
+  --border-light: rgba(255, 255, 255, 0.5);
+
+  /* Fonts */
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Montserrat', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-script: 'Allison', cursive;
+  --font-signature: 'Pinyon Script', cursive;
+
+  /* Layout */
+  --container-width: 1140px;
+  --container-small-width: 720px;
+
+  /* Shadow & Blur */
+  --blur-default: blur(15px);
+  --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.03);
+  --shadow-medium: 0 15px 40px rgba(0, 0, 0, 0.06);
+}
+
+/* ==========================================================================
+   RESET & BASE STYLES
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: #F4ECEF;
+  /* Desktop backdrop */
+  color: var(--text-dark);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+.app-container {
+  position: relative;
+  width: 100%;
+  max-width: 480px;
+  /* Constrained portrait Android frame */
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: var(--bg-primary);
+  box-shadow: 0 0 50px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  color: var(--text-dark);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+/* Scrollbar Customization */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--gold-light);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-primary);
+}
+
+/* ==========================================================================
+   UTILITY CLASSES
+   ========================================================================== */
+.container {
+  width: 100%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.container-small {
+  width: 100%;
+  max-width: var(--container-small-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.section-padding {
+  padding: 100px 0;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.bg-light {
+  background-color: var(--bg-secondary);
+}
+
+.gold-icon {
+  color: var(--gold-primary);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.w-100 {
+  width: 100%;
+}
+
+.py-4 {
+  padding-top: 1.5rem;
+  padding-bottom: 1.5rem;
+}
+
+.my-4 {
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   FONTS STYLING
+   ========================================================================== */
+.brittany-text {
+  font-family: 'Great Vibes', cursive;
+  font-size: 6.4rem;
+  /* Enlarged 'Undangan' signature text */
+  font-weight: normal;
+  color: #FFFFFF;
+  line-height: 1.1;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85), 0 0 30px rgba(255, 255, 255, 0.5), 0 2px 6px rgba(0, 0, 0, 0.9);
+}
+
+.serif-text-initials {
+  font-family: var(--font-signature);
+  /* Pinyon Script (Elegant luxury calligraphy) */
+  font-size: 4.8rem;
+  /* Enlarged font size */
+  font-weight: normal;
+  color: #FFFFFF;
+  /* High contrast white with deep dark shadow for maximum legibility on light background */
+  text-shadow: 0 4px 18px rgba(0, 0, 0, 0.95), 0 2px 6px rgba(0, 0, 0, 0.95), 0 0 25px rgba(0, 0, 0, 0.7);
+  letter-spacing: 0.05em;
+}
+
+.serif-title {
+  font-size: 2.4rem;
+  /* Mobile-optimized portrait size */
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  margin-bottom: 15px;
+  color: var(--text-dark);
+  text-transform: capitalize;
+}
+
+/* ==========================================================================
+   TRANSITION SCREENS (COVERS)
+   ========================================================================== */
+.cover-screen {
+  position: absolute;
+  /* Relative to app-container */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100dvh;
+  z-index: 999;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 1s cubic-bezier(0.85, 0, 0.15, 1), opacity 1s ease;
+}
+
+.cover-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  z-index: 1;
+  transform: scale(1.35);
+  /* Zoomed/Enlarged by default for close-up view */
+  transform-origin: center;
+  transition: transform 12s ease-in-out;
+}
+
+.cover-screen:hover .cover-bg {
+  transform: scale(1.45);
+  /* Soft panning hover zoom */
+}
+
+#cover-1 .cover-bg {
+  background-position: center;
+  transform: translateY(-12%) scale(1.7);
+  /* Shift the entire image element upward */
+  transform-origin: center;
+}
+
+#cover-1:hover .cover-bg {
+  transform: translateY(-12%) scale(1.8);
+  /* Keep the vertical shift on hover zoom */
+}
+
+/* Cover 1 Specific Overlays */
+.cover-overlay-top {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 30%;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0) 100%);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.cover-content-top {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  text-align: center;
+  padding-top: 6vh;
+  /* Raised 'Undangan' text further up */
+}
+
+.cover-bottom-sheet {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  /* Soft transparent cloud gradient at the bottom - kabut putih transparan */
+  background: linear-gradient(to top,
+      rgba(255, 255, 255, 0.55) 0%,
+      rgba(255, 255, 255, 0.35) 40%,
+      rgba(255, 255, 255, 0.15) 75%,
+      rgba(255, 255, 255, 0) 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 24px 60px 24px;
+  /* Slightly reduced padding-top for soft cloud blend */
+}
+
+/* Fluffy cloud bubble overlay - soft transparent fog */
+.cover-bottom-sheet::before {
+  content: "";
+  position: absolute;
+  top: -15px;
+  left: -10%;
+  width: 120%;
+  height: 90px;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.35) 0%, rgba(255, 255, 255, 0) 70%);
+  filter: blur(25px);
+  z-index: -1;
+}
+
+.initials-container {
+  margin-bottom: 25px;
+}
+
+/* Swipe Lock Slider styling */
+.swipe-container {
+  width: 290px;
+  height: 58px;
+}
+
+.swipe-track {
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.8);
+  /* Highly visible container */
+  border: 1px solid rgba(212, 140, 158, 0.6);
+  /* Clear pink border */
+  border-radius: 50px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05), inset 0 2px 5px rgba(0, 0, 0, 0.03);
+  overflow: hidden;
+}
+
+.swipe-handle {
+  width: 48px;
+  height: 48px;
+  background: linear-gradient(135deg, #E0A3B5, #D48C9E);
+  /* Premium pink gradient */
+  color: #FFFFFF;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  left: 5px;
+  cursor: grab;
+  z-index: 10;
+  box-shadow: 0 3px 10px rgba(212, 140, 158, 0.4);
+  transition: transform 0.1s ease, background-color 0.3s;
+}
+
+.swipe-handle:active {
+  cursor: grabbing;
+  background: linear-gradient(135deg, #A55E70, #9E5466);
+}
+
+.swipe-text {
+  font-size: 0.8rem;
+  font-weight: 600;
+  /* Bolder text */
+  letter-spacing: 0.12em;
+  color: #3D3D3D;
+  /* Highly readable dark grey */
+  text-transform: uppercase;
+  user-select: none;
+  pointer-events: none;
+  transition: opacity 0.2s;
+  opacity: 0.95;
+}
+
+/* Cover 2 Slideshow */
+.cover-slideshow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.cover-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 1.5s ease-in-out;
+  z-index: 1;
+}
+
+.cover-slide.active {
+  opacity: 1;
+  z-index: 2;
+  animation: kenburns 12s infinite ease-in-out;
+}
+
+@keyframes kenburns {
+  0% {
+    transform: scale(1.0) translate(0, 0);
+  }
+
+  50% {
+    transform: scale(1.08) translate(0.5%, -0.5%);
+  }
+
+  100% {
+    transform: scale(1.0) translate(0, 0);
+  }
+}
+
+/* Layout Cover 2 */
+.cover-2-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between !important;
+  padding: 60px 24px 30px 24px !important;
+  /* Pushed bottom padding down to 30px */
+  text-align: center;
+  color: #FFFFFF;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
+}
+
+.cover-2-top {
+  margin-top: 10px;
+  width: 100%;
+}
+
+.cover-2-bottom {
+  margin-bottom: 0px;
+  /* Pushed all the way to the bottom */
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.wedding-subtitle {
+  font-size: 0.9rem;
+  letter-spacing: 0.25em;
+  color: var(--gold-primary);
+  font-weight: 500;
+  margin-bottom: 15px;
+  display: block;
+}
+
+.wedding-title-serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  /* Elegant aesthetic italic */
+  font-size: 3rem;
+  /* Enlarged and aesthetic size */
+  font-weight: 300;
+  letter-spacing: 0.03em;
+  color: #FFFFFF;
+  margin-top: 10px;
+  display: block;
+}
+
+.guest-to {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  display: block;
+}
+
+.guest-name-text-simple {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  /* Smaller size as requested */
+  font-weight: 400;
+  color: #FFFFFF;
+  margin: 5px 0 25px 0;
+  letter-spacing: 0.05em;
+  display: block;
+}
+
+.btn-small {
+  padding: 10px 22px !important;
+  font-size: 0.72rem !important;
+  letter-spacing: 0.1em !important;
+}
+
+/* Slide out animation for covers */
+.slide-up-exit {
+  transform: translateY(-100%);
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   BUTTONS
+   ========================================================================== */
+.btn-primary {
+  background-color: var(--gold-primary);
+  color: #FFFFFF;
+  border: 1px solid var(--gold-primary);
+  padding: 14px 32px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  border-radius: 50px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(212, 140, 158, 0.3);
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-primary:hover {
+  background-color: var(--gold-dark);
+  border-color: var(--gold-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(212, 140, 158, 0.4);
+}
+
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--gold-primary);
+  border: 1px solid var(--gold-primary);
+  padding: 12px 28px;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-outline:hover {
+  background-color: var(--gold-primary);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+/* Event Specific Buttons */
+.btn-primary-event {
+  background-color: var(--gold-primary);
+  color: #FFFFFF;
+  border: 1px solid var(--gold-primary);
+  padding: 10px 24px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-primary-event:hover {
+  background-color: var(--gold-dark);
+  border-color: var(--gold-dark);
+  transform: translateY(-2px);
+}
+
+.btn-outline-event {
+  background-color: transparent;
+  color: var(--gold-primary);
+  border: 1px solid var(--gold-primary);
+  padding: 10px 24px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.btn-outline-event:hover {
+  background-color: var(--gold-primary);
+  color: #FFFFFF;
+  transform: translateY(-2px);
+}
+
+/* Floating Music Button */
+.music-btn {
+  position: fixed;
+  bottom: 25px;
+  right: 25px;
+  z-index: 99;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--white-translucent);
+  border: 1px solid var(--border-light);
+  color: var(--gold-primary);
+  font-size: 1.1rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: all 0.3s ease;
+}
+
+.music-btn:hover {
+  background: var(--gold-primary);
+  color: #FFFFFF;
+  transform: scale(1.1);
+}
+
+.music-btn.playing {
+  animation: rotate 6s linear infinite;
+}
+
+/* ==========================================================================
+   HERO SECTION
+   ========================================================================== */
+.hero-section {
+  position: relative;
+  height: 100vh;
+  height: 100dvh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 5vh 24px 7vh 24px;
+  /* Balanced padding top and bottom */
+  box-sizing: border-box;
+}
+
+/* Global Background Slideshow g1 to g18 */
+.global-slideshow {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0.55;
+  /* Membuat gambar latar belakang semi-transparan agar lebih soft dan tidak terlalu mencolok */
+}
+
+.global-slide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  opacity: 0;
+  transition: opacity 2.5s ease-in-out;
+  z-index: 1;
+}
+
+.global-slide.active {
+  opacity: 1;
+  z-index: 2;
+}
+
+/* Different floating/Ken Burns animations for alternating slides */
+.global-slide.active:nth-child(4n+1) {
+  animation: kenburns-1 12s ease-in-out forwards;
+}
+
+.global-slide.active:nth-child(4n+2) {
+  animation: kenburns-2 12s ease-in-out forwards;
+}
+
+.global-slide.active:nth-child(4n+3) {
+  animation: kenburns-3 12s ease-in-out forwards;
+}
+
+.global-slide.active:nth-child(4n+4) {
+  animation: kenburns-4 12s ease-in-out forwards;
+}
+
+@keyframes kenburns-1 {
+  0% {
+    transform: scale(1.0) translate(0, 0);
+  }
+
+  100% {
+    transform: scale(1.12) translate(0.5%, -0.5%);
+  }
+}
+
+@keyframes kenburns-2 {
+  0% {
+    transform: scale(1.12) translate(-0.5%, 0.5%);
+  }
+
+  100% {
+    transform: scale(1.0) translate(0, 0);
+  }
+}
+
+@keyframes kenburns-3 {
+  0% {
+    transform: scale(1.0) rotate(0deg);
+  }
+
+  100% {
+    transform: scale(1.1) translate(-0.5%, -0.5%) rotate(0.5deg);
+  }
+}
+
+@keyframes kenburns-4 {
+  0% {
+    transform: scale(1.1) translate(0.5%, 0.5%);
+  }
+
+  100% {
+    transform: scale(1.0) translate(0, 0);
+  }
+}
+
+.global-overlay {
+  position: fixed;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100%;
+  max-width: 480px;
+  height: 100vh;
+  height: 100dvh;
+  background: linear-gradient(to bottom,
+      rgba(255, 255, 255, 0.75) 0%,
+      rgba(255, 255, 255, 0.8) 50%,
+      rgba(255, 255, 255, 0.85) 100);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Force all sections to be transparent and stack on top of the fixed background (except Profile Section) */
+.hero-section,
+.quotes-section,
+.event-section,
+.gallery-section,
+.gift-section,
+.guestbook-section,
+.footer-section {
+  position: relative;
+  z-index: 3;
+  background-color: transparent !important;
+  background-image: none !important;
+}
+
+.profile-section {
+  position: relative;
+  z-index: 3;
+  background-color: var(--bg-primary) !important;
+  /* Menutupi semua layar dengan warna pink elegan */
+  background-image: none !important;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  color: var(--text-dark);
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  /* Push elements to top, middle, and bottom */
+  align-items: center;
+}
+
+/* Hero Typography & Elements */
+.hero-header {
+  margin-top: 10px;
+  width: 100%;
+  position: relative;
+  padding: 15px 0;
+}
+
+/* Efek kabut transparan tanpa garis di belakang teks atas agar teks lebih kentara */
+.hero-header::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 130%;
+  height: 145%;
+  background: radial-gradient(circle, rgba(255, 255, 255, 0.75) 0%, rgba(255, 255, 255, 0) 75%);
+  filter: blur(20px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+.hero-invited {
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  color: var(--gold-primary);
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.hero-names {
+  font-family: 'Great Vibes', cursive;
+  /* Sangat estetik, kaligrafi pernikahan mengalir */
+  font-size: 4.2rem;
+  /* Diperbesar agar sesuai dengan gaya tulisan kaligrafi */
+  font-weight: normal;
+  letter-spacing: 0.02em;
+  margin-bottom: 10px;
+  line-height: 1.2;
+  color: var(--text-dark);
+  text-shadow: 0 2px 10px rgba(255, 255, 255, 0.5);
+}
+
+.hero-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  flex-grow: 1;
+}
+
+.hero-avatar-wrapper {
+  width: 270px;
+  /* Diperbesar lagi dari 220px untuk mengisi ruang tengah */
+  height: 270px;
+  /* Diperbesar lagi dari 220px untuk mengisi ruang tengah */
+  margin: 0 auto;
+  border-radius: 50%;
+  /* Circle (equilateral oval) */
+  border: 6px solid #FFFFFF;
+  /* Thick white border */
+  box-shadow:
+    0 15px 35px rgba(0, 0, 0, 0.15),
+    /* Outer soft shadow */
+    inset 0 0 12px rgba(0, 0, 0, 0.1),
+    /* Inner shadow */
+    0 0 0 2px var(--gold-primary);
+  /* Outer gold ring for 3D layered look */
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transform: translateZ(0);
+  /* Hardware acceleration */
+}
+
+.hero-avatar {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  /* Close up centering */
+  transform: scale(1.05);
+  /* Slight zoom for close up feel */
+  transition: transform 0.5s ease;
+}
+
+.hero-avatar-wrapper:hover .hero-avatar {
+  transform: scale(1.15);
+  /* Interactive hover zoom */
+}
+
+.hero-footer {
+  margin-bottom: 15px;
+  width: 100%;
+}
+
+.hero-date-new {
+  font-family: var(--font-serif);
+  font-size: 1.3rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  color: var(--text-dark);
+  display: block;
+  margin-top: 15px;
+  text-transform: uppercase;
+}
+
+.hero-countdown {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px auto 0 auto;
+  max-width: 320px;
+}
+
+.hero-countdown-box {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  padding: 8px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+  text-align: center;
+}
+
+.hero-countdown-box .number {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: var(--text-dark);
+  line-height: 1;
+  display: block;
+  margin-bottom: 2px;
+}
+
+.hero-countdown-box .label {
+  font-size: 0.6rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+/* --- PURE CSS ENTRANCE ANIMATIONS FOR HERO SECTION (100% RELIABLE) --- */
+.hero-invited,
+.hero-names,
+.hero-avatar-wrapper,
+.hero-date-new,
+.hero-countdown,
+.scroll-down-indicator {
+  opacity: 0;
+  /* Hidden by default until activated */
+  will-change: transform, opacity;
+}
+
+.active-invitation .hero-invited {
+  animation: fadeDownCSS 1s cubic-bezier(0.16, 1, 0.3, 1) 0.4s forwards;
+}
+
+.active-invitation .hero-names {
+  animation: zoomInCSS 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.7s forwards;
+}
+
+.active-invitation .hero-avatar-wrapper {
+  animation: zoomInUpCSS 1.5s cubic-bezier(0.16, 1, 0.3, 1) 1s forwards;
+}
+
+.active-invitation .hero-date-new {
+  animation: fadeUpCSS 1s cubic-bezier(0.16, 1, 0.3, 1) 1.3s forwards;
+}
+
+.active-invitation .hero-countdown {
+  animation: fadeUpCSS 1s cubic-bezier(0.16, 1, 0.3, 1) 1.5s forwards;
+}
+
+.active-invitation .scroll-down-indicator {
+  animation: fadeUpCSS 1.2s cubic-bezier(0.16, 1, 0.3, 1) 1.8s forwards;
+}
+
+@keyframes fadeDownCSS {
+  0% {
+    opacity: 0;
+    transform: translateY(-25px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeUpCSS {
+  0% {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes zoomInCSS {
+  0% {
+    opacity: 0;
+    transform: scale(0.85);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes zoomInUpCSS {
+  0% {
+    opacity: 0;
+    transform: scale(0.8) translateY(50px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.hero-date {
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  color: var(--gold-primary);
+  display: block;
+  margin-bottom: 20px;
+}
+
+.hero-names {
+  font-size: 3rem;
+  /* Mobile-optimized portrait size */
+  font-weight: 300;
+  letter-spacing: 0.03em;
+  margin-bottom: 15px;
+  line-height: 1.1;
+}
+
+.hero-tagline {
+  font-size: 0.85rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.scroll-down-indicator {
+  position: absolute;
+  bottom: 40px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--gold-primary);
+  font-size: 1.5rem;
+  animation: float 2s ease-in-out infinite;
+  cursor: pointer;
+}
+
+/* ==========================================================================
+   SECTION 1: QUOTES
+   ========================================================================== */
+.quotes-section {
+  background-color: transparent !important;
+  border-bottom: none;
+}
+
+.quotes-card {
+  position: relative;
+  border-radius: 24px;
+  overflow: hidden;
+  padding: 45px 24px;
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  min-height: 380px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.quotes-card-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  transform: scale(1.02);
+  z-index: 1;
+}
+
+.quotes-card-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.55);
+  /* Mengurangi opacity agar gambar di belakang jauh lebih jelas */
+  backdrop-filter: blur(1.5px);
+  /* Mengurangi blur agar gambar terlihat lebih fokus */
+  -webkit-backdrop-filter: blur(1.5px);
+  z-index: 2;
+}
+
+.quotes-card-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+}
+
+.quotes-ornament {
+  margin-bottom: 20px;
+}
+
+.quotes-ornament i {
+  font-size: 2.2rem;
+  opacity: 0.7;
+}
+
+.quotes-arabic {
+  font-size: 1.6rem;
+  font-weight: bold;
+  /* Menebalkan tulisan Arab agar kontras */
+  margin-bottom: 25px;
+  line-height: 2.2;
+  color: #111111;
+  /* Teks lebih gelap */
+  direction: rtl;
+  font-family: Arial, sans-serif;
+  padding: 0 10px;
+  text-shadow: 0 2px 5px rgba(255, 255, 255, 0.9);
+  /* Bayangan putih agar teks sangat kontras di atas foto */
+}
+
+.quotes-translation {
+  font-size: 0.92rem;
+  font-style: italic;
+  color: #222222;
+  /* Teks lebih gelap */
+  max-width: 600px;
+  margin: 0 auto 20px auto;
+  line-height: 1.8;
+  font-weight: 600;
+  /* Menebalkan terjemahan */
+  text-shadow: 0 2px 4px rgba(255, 255, 255, 0.9);
+  /* Bayangan putih agar teks terjemahan sangat jelas */
+}
+
+.quotes-author {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--gold-primary);
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   SECTION 2: PROFILE MEMPELAI
+   ========================================================================== */
+.section-header {
+  max-width: 650px;
+  margin: 0 auto 70px auto;
+  padding: 0 24px;
+}
+
+.section-subtitle {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.7;
+}
+
+.couple-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+}
+
+.col-couple {
+  flex: 1 1 350px;
+  max-width: 380px;
+}
+
+.col-ampersand {
+  flex: 0 0 100px;
+}
+
+.ampersand {
+  font-family: var(--font-serif);
+  font-size: 4rem;
+  font-weight: 300;
+  color: var(--gold-light);
+  line-height: 1;
+}
+
+.couple-card {
+  background: transparent !important;
+  /* Menghilangkan background kotak */
+  border: none !important;
+  /* Tanpa garis bingkai */
+  box-shadow: none !important;
+  /* Tanpa bayangan kotak */
+  border-radius: 0;
+  overflow: visible;
+  transition: transform 0.4s ease;
+  text-align: center;
+}
+
+.couple-card:hover {
+  transform: translateY(-5px);
+}
+
+.couple-img-wrapper {
+  width: 100%;
+  aspect-ratio: 4/5;
+  overflow: visible;
+  /* Membiarkan gradasi kabut keluar dengan natural */
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.couple-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* Menggunakan linear-gradient (bingkai persegi, bukan oval) yang memudar hanya di bagian bawah saja agar wajah tetap 100% jelas */
+  -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 70%, rgba(0, 0, 0, 0) 100%);
+  mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 70%, rgba(0, 0, 0, 0) 100%);
+  transition: transform 0.6s ease;
+}
+
+.couple-card:hover .couple-img {
+  transform: scale(1.05);
+}
+
+.couple-details {
+  padding: 10px 24px;
+  position: relative;
+  z-index: 2;
+  margin-top: -35px;
+  /* Urutan menumpuk sedikit di atas bagian bawah foto yang memudar */
+}
+
+.couple-name {
+  font-family: 'Great Vibes', cursive;
+  /* Font estetik kaligrafi mengalir */
+  font-size: 2.8rem;
+  /* Diperbesar agar mirip contoh gambar */
+  font-weight: normal;
+  margin-bottom: 5px;
+  color: var(--text-dark);
+  line-height: 1.1;
+  text-shadow: 0 2px 5px rgba(255, 255, 255, 0.9);
+  /* Bayangan putih di belakang teks agar sangat jelas terbaca */
+}
+
+.couple-parents {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 4px;
+}
+
+.parents-name {
+  font-family: var(--font-serif);
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: var(--text-dark);
+  margin-bottom: 18px;
+}
+
+.social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.8rem;
+  color: var(--gold-primary);
+  font-weight: 500;
+  padding: 6px 16px;
+  border-radius: 30px;
+  border: 1px solid rgba(212, 140, 158, 0.2);
+  transition: all 0.3s ease;
+}
+
+.social-link:hover {
+  background: var(--gold-primary);
+  color: #FFFFFF;
+  border-color: var(--gold-primary);
+}
+
+/* ==========================================================================
+   SECTION 3: DETAIL ACARA (WAKTU & TEMPAT)
+   ========================================================================== */
+.event-section {
+  background-image: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), url('g13.jpg');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+}
+
+.gold-divider-small {
+  width: 60px;
+  height: 2px;
+  background-color: var(--gold-primary);
+  margin: 15px auto 0 auto;
+}
+
+/* Countdown Clock */
+.countdown-container {
+  max-width: 600px;
+  margin: 0 auto 60px auto;
+  background: rgba(255, 255, 255, 0.55);
+  border: 1px solid var(--border-light);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+}
+
+.countdown-title {
+  font-size: 1.1rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gold-primary);
+  margin-bottom: 20px;
+  font-weight: 500;
+}
+
+.countdown-grid {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+}
+
+.countdown-box {
+  flex: 1;
+  max-width: 90px;
+  background: var(--bg-primary);
+  border: 1px solid rgba(212, 140, 158, 0.15);
+  padding: 12px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.02);
+}
+
+.countdown-box .number {
+  font-family: var(--font-serif);
+  font-size: 2.2rem;
+  font-weight: 400;
+  color: var(--text-dark);
+  line-height: 1;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.countdown-box .label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  font-weight: 500;
+}
+
+/* Double Card Layout (White Version like Reference) */
+.double-card-container {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  padding: 0 8px;
+  margin-top: 30px;
+  align-items: stretch;
+  /* Membuat tinggi kedua kartu sama rata */
+}
+
+.event-main-card {
+  flex: 2;
+  /* Kartu utama lebih lebar */
+  background: #FFFFFF;
+  border-radius: 24px;
+  padding: 24px 16px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+.event-side-card {
+  flex: 1;
+  /* Kartu samping (pembatas buku) lebih ramping */
+  background: #FFFFFF;
+  border-radius: 24px;
+  padding: 24px 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  text-align: center;
+  border: 1px solid rgba(0, 0, 0, 0.03);
+}
+
+/* Bingkai Foto Kubah/Arch (Bulat di atas, lurus di bawah) */
+.arch-photo-wrapper {
+  width: 100%;
+  aspect-ratio: 1/1.1;
+  /* Proporsi bentuk kubah */
+  border-radius: 100px 100px 0 0;
+  /* Membuat bentuk kubah/arch */
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+  margin-bottom: 20px;
+  border: 3px solid #FFFFFF;
+}
+
+.arch-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.event-main-details {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.event-card-tag {
+  font-size: 0.75rem;
+  letter-spacing: 0.15em;
+  color: var(--gold-primary);
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.event-card-title {
+  font-family: var(--font-serif);
+  font-size: 1.4rem;
+  color: var(--text-dark);
+  margin-bottom: 15px;
+  font-weight: 500;
+}
+
+.event-card-info {
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.info-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 10px;
+  font-size: 0.82rem;
+  color: var(--text-dark);
+}
+
+.info-row i {
+  color: var(--gold-primary);
+  font-size: 0.9rem;
+  width: 15px;
+}
+
+.info-row .address-text {
+  line-height: 1.4;
+  max-width: 180px;
+}
+
+.btn-card-maps {
+  background: var(--gold-primary);
+  color: #FFFFFF;
+  padding: 8px 16px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-radius: 50px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 10px rgba(212, 140, 158, 0.2);
+  transition: all 0.3s ease;
+}
+
+.btn-card-maps:hover {
+  background: var(--gold-dark);
+  transform: translateY(-1px);
+}
+
+/* Kartu Pembatas Buku (Save The Date) */
+.side-card-header {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.1;
+}
+
+.save-date-text {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: var(--text-dark);
+}
+
+.save-date-text-small {
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.2rem;
+  color: var(--gold-primary);
+  margin: 2px 0;
+}
+
+.side-card-divider {
+  width: 30px;
+  height: 1px;
+  background: rgba(0, 0, 0, 0.1);
+  margin: 15px 0;
+}
+
+.side-card-date-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.side-date-num {
+  font-family: var(--font-serif);
+  font-size: 2.8rem;
+  /* Diperbesar sedikit agar lebih proporsional */
+  font-weight: 300;
+  color: var(--text-dark);
+  line-height: 1;
+}
+
+.side-date-month {
+  font-family: 'Great Vibes', cursive;
+  font-size: 1.6rem;
+  color: var(--gold-primary);
+  line-height: 1;
+  margin-top: 2px;
+}
+
+.side-date-year {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* Foto Zoom Close-up di Tengah Kartu Samping */
+.side-card-photo-wrapper {
+  width: 100%;
+  aspect-ratio: 3/4;
+  /* Mengubah menjadi persegi panjang (portrait) sesuai proporsi foto */
+  border-radius: 16px;
+  /* Sudut melengkung halus */
+  overflow: hidden;
+  margin: 15px 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border: 2px solid #FFFFFF;
+}
+
+.side-card-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  /* Fokus di tengah gambar secara natural */
+  transform: scale(1);
+  /* Menampilkan proporsi asli foto */
+  transition: transform 0.5s ease;
+}
+
+.event-side-card:hover .side-card-photo {
+  transform: scale(1.08);
+  /* Animasi interaktif membesar sangat tipis saat di-hover */
+}
+
+/* Penataan Lencana Slot Vertikal Hari Senin */
+.side-card-slot-wrapper {
+  display: flex;
+  width: 100%;
+  margin-top: auto;
+  justify-content: center;
+}
+
+.side-card-slot-white {
+  background: var(--bg-secondary);
+  /* Warna krem lembut agar kontras di atas kartu putih */
+  border: 1px solid rgba(212, 140, 158, 0.3);
+  /* Bingkai emas tipis */
+  border-radius: 16px;
+  padding: 16px 8px;
+  width: 100%;
+  /* Memenuhi semua space lebar kartu */
+  height: 140px;
+  /* Tinggi diperpanjang sedikit */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.03);
+}
+
+.slot-text-cursive {
+  font-family: 'Great Vibes', cursive;
+  /* Menggunakan font estetik mengalir */
+  font-size: 2.6rem;
+  /* Diperbesar agar memenuhi seluruh space kosong */
+  color: var(--gold-primary);
+  writing-mode: vertical-rl;
+  /* Tulisan mengalir vertikal */
+  text-orientation: mixed;
+  white-space: nowrap;
+  letter-spacing: 0.05em;
+}
+
+/* ==========================================================================
+   SECTION 4: GALLERY
+   ========================================================================== */
+/* Running Photo Marquee (Foto Berjalan) */
+.gallery-marquee-container {
+  width: 100%;
+  overflow: hidden;
+  padding: 15px 0;
+  position: relative;
+  background: transparent;
+  margin-bottom: 35px;
+}
+
+.gallery-marquee-track {
+  display: flex;
+  width: calc(240px * 12);
+  /* 240px width per image * 12 images */
+  animation: marqueeContinuous 28s linear infinite;
+}
+
+.marquee-slide {
+  width: 220px;
+  /* Lebar foto berjalan */
+  height: 150px;
+  /* Tinggi foto berjalan */
+  margin: 0 10px;
+  flex-shrink: 0;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+  border: 3px solid #FFFFFF;
+}
+
+.marquee-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.marquee-slide img:hover {
+  transform: scale(1.1);
+}
+
+/* Animasi Berjalan Tanpa Henti */
+@keyframes marqueeContinuous {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+    /* Geser tepat setengah dari total lebar trek */
+  }
+}
+
+/* Asymmetrical Aesthetic Grid Gallery */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+  padding: 0 5px;
+}
+
+.gallery-item {
+  position: relative;
+  aspect-ratio: 1;
+  /* Rasio default segi empat */
+  overflow: hidden;
+  border-radius: 20px;
+  /* Sudut melengkung estetik */
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.03);
+  border: 4px solid #FFFFFF;
+  /* Bingkai putih premium */
+  cursor: pointer;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+}
+
+/* Penataan Grid Asimetris (Pinterest Style) pada Layar Desktop */
+@media (min-width: 768px) {
+  .gallery-grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .gallery-item:nth-child(1) {
+    grid-row: span 2;
+    aspect-ratio: 3/4;
+    /* Rasio tinggi vertikal */
+  }
+
+  .gallery-item:nth-child(2) {
+    grid-column: span 2;
+    aspect-ratio: 16/9;
+    /* Rasio lebar horizontal */
+  }
+
+  .gallery-item:nth-child(5) {
+    grid-row: span 2;
+    aspect-ratio: 3/4;
+    /* Rasio tinggi vertikal */
+  }
+
+  .gallery-item:nth-child(8) {
+    grid-column: span 2;
+    aspect-ratio: 16/9;
+    /* Rasio lebar horizontal */
+  }
+
+  .gallery-item:nth-child(11) {
+    grid-row: span 2;
+    aspect-ratio: 3/4;
+    /* Rasio tinggi vertikal */
+  }
+}
+
+.gallery-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gallery-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.gallery-overlay i {
+  font-size: 1.8rem;
+  color: var(--gold-dark);
+}
+
+.gallery-item:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.08);
+}
+
+.gallery-item:hover .gallery-img {
+  transform: scale(1.08);
+}
+
+.gallery-item:hover .gallery-overlay {
+  opacity: 1;
+}
+
+/* Lightbox Modal */
+.lightbox-modal {
+  display: none;
+  position: fixed;
+  z-index: 9999;
+  padding-top: 60px;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+}
+
+.lightbox-content {
+  margin: auto;
+  display: block;
+  width: 80%;
+  max-width: 800px;
+  max-height: 80vh;
+  object-fit: contain;
+  animation: zoom 0.3s ease-out;
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+}
+
+.lightbox-close {
+  position: absolute;
+  top: 25px;
+  right: 35px;
+  color: var(--text-dark);
+  font-size: 40px;
+  font-weight: 300;
+  transition: 0.3s;
+  cursor: pointer;
+}
+
+.lightbox-close:hover {
+  color: var(--gold-primary);
+}
+
+.lightbox-caption {
+  margin: auto;
+  display: block;
+  width: 80%;
+  max-width: 800px;
+  text-align: center;
+  color: var(--text-dark);
+  padding: 15px 0;
+  font-size: 0.9rem;
+  font-family: var(--font-serif);
+  letter-spacing: 0.05em;
+}
+
+/* ==========================================================================
+   SECTION 5: GIFT SECTION
+   ========================================================================== */
+.gift-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-top: 20px;
+}
+
+.gift-card {
+  flex: 1 1 300px;
+  max-width: 380px;
+  background: var(--bg-secondary);
+  border: 1px solid rgba(212, 140, 158, 0.15);
+  padding: 40px 30px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.3s ease;
+}
+
+.gift-card:hover {
+  transform: translateY(-3px);
+}
+
+.bank-logo-wrapper {
+  margin-bottom: 20px;
+}
+
+.bank-name {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--gold-primary);
+}
+
+.card-number {
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--text-dark);
+  margin-bottom: 5px;
+}
+
+.card-holder {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 25px;
+}
+
+.btn-copy {
+  background-color: var(--bg-primary);
+  color: var(--text-dark);
+  border: 1px solid rgba(212, 140, 158, 0.3);
+  padding: 10px 20px;
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  border-radius: 30px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+}
+
+.btn-copy:hover {
+  border-color: var(--gold-primary);
+  color: var(--gold-primary);
+  background-color: rgba(212, 140, 158, 0.05);
+}
+
+/* ==========================================================================
+   SECTION 6: RSVP & BOOK OF WISHES (GUESTBOOK)
+   ========================================================================== */
+.rsvp-card-form {
+  background: #FFFFFF;
+  border: 1px solid rgba(0, 0, 0, 0.03);
+  padding: 45px;
+  border-radius: 16px;
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 60px;
+}
+
+.form-group {
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 14px 18px;
+  border: 1px solid #E0DFD5;
+  background-color: var(--bg-secondary);
+  border-radius: 8px;
+  font-family: var(--font-sans);
+  font-size: 0.88rem;
+  color: var(--text-dark);
+  transition: border-color 0.3s, background-color 0.3s;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--gold-primary);
+  background-color: var(--bg-primary);
+}
+
+.wishes-wrapper {
+  margin-top: 40px;
+}
+
+.wishes-title {
+  font-family: var(--font-serif);
+  font-size: 1.6rem;
+  font-weight: 500;
+  margin-bottom: 25px;
+  text-align: left;
+  border-bottom: 1px solid rgba(212, 140, 158, 0.2);
+  padding-bottom: 12px;
+}
+
+.wishes-list {
+  max-height: 450px;
+  overflow-y: auto;
+  padding-right: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.wish-item {
+  background: var(--bg-primary);
+  border: 1px solid rgba(0, 0, 0, 0.03);
+  border-radius: 12px;
+  padding: 20px 24px;
+  text-align: left;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.01);
+  transition: transform 0.2s ease;
+}
+
+.wish-item:hover {
+  transform: translateX(3px);
+}
+
+.wish-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.wish-name {
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+}
+
+.wish-status {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  padding: 3px 10px;
+  border-radius: 20px;
+  text-transform: uppercase;
+}
+
+.wish-status.hadir {
+  background-color: rgba(76, 175, 80, 0.1);
+  color: #2E7D32;
+}
+
+.wish-status.tidak-hadir {
+  background-color: rgba(244, 67, 54, 0.1);
+  color: #C62828;
+}
+
+.wish-status.ragu {
+  background-color: rgba(255, 152, 0, 0.1);
+  color: #EF6C00;
+}
+
+.wish-text {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.wish-time {
+  font-size: 0.7rem;
+  color: #A0A0A0;
+  display: block;
+  text-align: right;
+  margin-top: 10px;
+}
+
+/* ==========================================================================
+   LOVE STORY SECTION
+   ========================================================================== */
+.story-section {
+  position: relative;
+  z-index: 3;
+  background-color: #FFFFFF !important;
+}
+
+.story-card-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  margin-top: 30px;
+  padding: 0 10px;
+}
+
+.story-double-arch-card {
+  position: relative;
+  width: 100%;
+  max-width: 420px;
+  /* Lebar vertikal kartu yang pas */
+  /* Bentuk kubah (arch) di bagian atas dan bawah (double arch / capsule) */
+  border-radius: 180px 180px 180px 180px;
+  overflow: hidden;
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.12);
+  border: 5px solid #FFFFFF;
+  /* Bingkai putih tebal seperti gambar contoh */
+  padding: 70px 24px;
+  /* Memberikan ruang aman untuk area melengkung */
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.story-card-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  z-index: 1;
+  transform: scale(1.02);
+}
+
+.story-card-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.65);
+  /* Overlay putih transparan agar teks sangat mudah dibaca */
+  backdrop-filter: blur(2px);
+  /* Efek kaca kabut halus */
+  -webkit-backdrop-filter: blur(2px);
+  z-index: 2;
+}
+
+.story-card-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+.story-chapter {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.story-chapter-num {
+  font-family: var(--font-serif);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--gold-primary);
+  letter-spacing: 0.1em;
+  margin-bottom: 3px;
+}
+
+.story-chapter-title {
+  font-family: var(--font-serif);
+  font-size: 1.15rem;
+  color: var(--text-dark);
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+.story-chapter-text {
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: #111111;
+  /* Teks gelap hitam pekat agar sangat jelas kontras di atas foto */
+  margin: 0;
+  max-width: 320px;
+  text-align: center;
+  font-weight: 500;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.8);
+}
+
+.story-chapter-divider {
+  width: 35px;
+  height: 1px;
+  background: rgba(212, 140, 158, 0.35);
+  margin: 0 auto;
+}
+
+/* ==========================================================================
+   FOOTER SECTION
+   ========================================================================== */
+.footer-section {
+  padding: 80px 0;
+  border-top: 1px solid #FAF9F6;
+}
+
+.footer-brand {
+  font-size: 4rem;
+  margin-bottom: 10px;
+}
+
+.footer-thanks {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.developer-info {
+  font-size: 0.82rem;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+}
+
+.developer-contacts {
+  font-size: 0.78rem;
+  color: #A0A0A0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.dev-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.3s ease;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dev-link:hover {
+  color: var(--gold-primary);
+}
+
+/* ==========================================================================
+   ANIMATIONS & TRANSITIONS
+   ========================================================================== */
+@keyframes rotate {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes float {
+  0% {
+    transform: translate(-50%, 0);
+  }
+
+  50% {
+    transform: translate(-50%, -10px);
+  }
+
+  100% {
+    transform: translate(-50%, 0);
+  }
+}
+
+@keyframes zoom {
+  from {
+    transform: scale(0.9);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-fade-in {
+  animation: zoom 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-pulse-gentle {
+  animation: pulse-gentle 2.5s infinite;
+}
+
+@keyframes pulse-gentle {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 4px 15px rgba(212, 140, 158, 0.3);
+  }
+
+  50% {
+    transform: scale(1.03);
+    box-shadow: 0 8px 25px rgba(212, 140, 158, 0.45);
+  }
+
+  100% {
+    transform: scale(1);
+    box-shadow: 0 4px 15px rgba(212, 140, 158, 0.3);
+  }
+}
+
+/* ==========================================================================
+   MEDIA QUERIES (RESPONSIVENESS)
+   ========================================================================== */
+@media (max-width: 991px) {
+  html {
+    font-size: 15px;
+  }
+
+  .section-padding {
+    padding: 80px 0;
+  }
+
+  .brittany-text {
+    font-size: 4.5rem;
+  }
+
+  .serif-title {
+    font-size: 2.6rem;
+  }
+}
+
+@media (max-width: 768px) {
+  html {
+    font-size: 14px;
+  }
+
+  .section-padding {
+    padding: 60px 0;
+  }
+
+  .couple-row {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .double-card-container {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .col-couple {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .col-ampersand {
+    margin: 15px 0;
+  }
+
+  .ampersand {
+    font-size: 3rem;
+  }
+
+  .event-row {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .col-event {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  .rsvp-card-form {
+    padding: 25px;
+  }
+
+  .hero-names {
+    font-size: 3.2rem;
+  }
+
+  .wedding-title-serif {
+    font-size: 2.8rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .brittany-text {
+    font-size: 3.8rem;
+  }
+
+  .serif-text-initials {
+    font-size: 3.8rem;
+    /* Enlarged on mobile as well */
+  }
+
+  .guest-box {
+    padding: 20px;
+  }
+
+  .countdown-grid {
+    gap: 8px;
+  }
+
+  .countdown-box {
+    padding: 8px;
+  }
+
+  .countdown-box .number {
+    font-size: 1.6rem;
+  }
+
+  .lightbox-content {
+    width: 95%;
+  }
+}
+
+/* Closing Badge / Image at Footer */
+.closing-badge-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 35px auto 15px auto;
+  perspective: 1000px;
+}
+
+.closing-badge {
+  width: 280px;
+  max-width: 85%;
+  height: auto;
+  object-fit: contain;
+  opacity: 0.95;
+  filter: drop-shadow(0 6px 15px rgba(212, 140, 158, 0.15));
+  animation: float-gentle-badge 5s ease-in-out infinite;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease, opacity 0.6s ease;
+}
+
+.closing-badge:hover {
+  transform: scale(1.08) rotate(2deg);
+  filter: drop-shadow(0 12px 24px rgba(212, 140, 158, 0.3));
+  opacity: 1;
+}
+
+@keyframes float-gentle-badge {
+  0% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(-1.5deg);
+  }
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+}
+
+/* Centering music button on desktop for mobile container */
+@media (min-width: 481px) {
+  .music-btn {
+    right: calc(50% - 215px);
+    /* 480px / 2 = 240px, offset by 25px margin */
+  }
+}
